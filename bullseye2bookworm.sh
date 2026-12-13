@@ -22,6 +22,8 @@ rgrep --color "deb ftp" /etc/apt/sources.list*
 sed -i -E "/(lenny|sarge|squeeze|wheezy|jessie|stretch|buster|volatile|proposed-updates)/d" /etc/apt/sources.list*
 # Migrate source list of docker-ctop into our scheme
 [ -f /etc/apt/sources.list.d/azlux.list ] && mv /etc/apt/sources.list.d/azlux.list /etc/apt/sources.list.d/bullseye-azlux.list && sed -i s/buster/bullseye/g /etc/apt/sources.list.d/bullseye-azlux.list
+# migrate back from archive to ftp.de mirror
+sed -i s/archive.debian.org/ftp.de.debian.org/g /etc/apt/sources.list /etc/apt/sources.list.d/*
 # change distro (please move 3rd party sources to /etc/apt/sources.list.d/), maybe look into http://ftp.cyconet.org/debian/sources.list.d/
 sed -i s/bullseye/bookworm/g /etc/apt/sources.list
 sed -i "s/ stable/ bookworm/g" /etc/apt/sources.list
@@ -29,6 +31,7 @@ sed -i s/bullseye/bookworm/g /etc/apt/preferences
 sed -i s/bullseye/bookworm/g /etc/apt/preferences.d/*
 sed -i s/bullseye/bookworm/g /etc/apt/sources.list.d/*bullseye*
 sed -i "s/non-free$/non-free non-free-firmware/" /etc/apt/sources.list
+rm -f /etc/apt/sources.list.d/php.list
 rename s/bullseye/bookworm/ /etc/apt/sources.list.d/*bullseye*
 rgrep --color bullseye /etc/apt/sources.list*
 apt update
